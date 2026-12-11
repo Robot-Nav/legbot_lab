@@ -68,6 +68,11 @@ The robot has:
 
 A Go2 task is also included as a reference environment. The core algorithm is shared between the two robots.
 
+<img width="600" height="700" alt="image" src="https://github.com/user-attachments/assets/f55089da-ed65-4068-8361-ec317baf5b2e" />
+
+
+
+
 ## Why MoE-CTS
 
 CTS splits training into a teacher and a student that share the same actor and critic:
