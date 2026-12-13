@@ -61,7 +61,7 @@ H_t = [o_{t-5}, o_{t-4}, \ldots, o_t]
 ```
 
 ```math
-\mathcal{L}_{\mathrm{align}} = 1 - \cos\left(z_t^S, \operatorname{sg}(z_t^T)\right)
+\mathcal{L}_{\mathrm{align}} = 1 - \cos\left(z_t^S, \mathrm{sg}(z_t^T)\right)
 ```
 
 - **窗口内无前轮接触，掩码为 0**。将当前历史和下一帧观测映射到同一组可学习原型，用双向交叉熵约束两者的分配结果。
@@ -77,7 +77,7 @@ H_t = [o_{t-5}, o_{t-4}, \ldots, o_t]
 
 ```math
 r_t = \frac{\pi_{\theta}(a_t \mid s_t)}{\pi_{\mathrm{old}}(a_t \mid s_t)}, \qquad
-\bar{r}_t = \operatorname{clip}(r_t, 1-\epsilon, 1+\epsilon)
+\bar{r}_t = \mathrm{clip}(r_t, 1-\epsilon, 1+\epsilon)
 ```
 
 PPO 的奖励目标取裁剪前后两项的较小值，限制单次更新带来的收益估计。
@@ -180,4 +180,11 @@ python deploy/deploy_mujoco/evaluate_WF_climb.py student.onnx \
 
 感谢 [Isaac Lab](https://github.com/isaac-sim/IsaacLab)、[robot_lab](https://github.com/fan-ziqi/robot_lab) 和 [RSL-RL](https://github.com/leggedrobotics/rsl_rl) 提供的机器人仿真与强化学习工具，以及 [MuJoCo](https://github.com/google-deepmind/mujoco) 和 [ONNX Runtime](https://github.com/microsoft/onnxruntime) 对跨仿真器验证与策略推理的支持。
 
-师生并行训练方法参考 [Concurrent Teacher-Student Reinforcement Learning for Legged Locomotion](https://arxiv.org/abs/2405.10830)。
+### 参考论文
+
+| 论文 | 研究主题 |
+| --- | --- |
+| [CTS: Concurrent Teacher-Student Reinforcement Learning for Legged Locomotion](https://arxiv.org/abs/2405.10830) | 足式机器人运动控制中的师生并行强化学习 |
+| [SWAP: Symmetric Equivariant World-Model for Agile Robot Parkour](https://arxiv.org/abs/2606.19928) | 利用左右对称性学习四足机器人跑酷的世界模型 |
+| [MUJICA: Multi-skill Unified Joint Integration of Control Architecture for Wheeled-Legged Robots](https://arxiv.org/abs/2605.13058) | 基于本体感觉统一轮足机器人的移动、爬台与跌倒恢复技能 |
+| [P3O: Penalized Proximal Policy Optimization for Safe Reinforcement Learning](https://www.ijcai.org/proceedings/2022/520) | 通过惩罚项处理策略优化中的代价约束 |
