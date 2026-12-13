@@ -1,4 +1,4 @@
-# W2-CATS · 轮足机器人盲爬高台
+# WF-CATS · 轮足机器人盲爬高台
 
 [![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
@@ -12,9 +12,9 @@
 
 轮足机器人在平地上靠车轮高效行驶，遇到高台时则需要借助腿部抬升机身。没有相机和激光雷达，机器人如何判断什么时候该抬腿？
 
-W2-CATS 将这个问题建模为部分可观测条件下的连续控制任务。机器人接收速度指令，从轮速、关节运动和机身姿态的连续变化中判断车轮是否受阻。一个策略负责从平地接近、前轮搭台、后腿蹬伸到台面恢复滚行的全过程，无需输入台阶高度或手动切换动作。
+WF-CATS 将这个问题建模为部分可观测条件下的连续控制任务。机器人接收速度指令，从轮速、关节运动和机身姿态的连续变化中判断车轮是否受阻。一个策略负责从平地接近、前轮搭台、后腿蹬伸到台面恢复滚行的全过程，无需输入台阶高度或手动切换动作。
 
-项目以 16 自由度的 W2 四轮足机器人为对象，在 Isaac Lab 中并行训练，将学生策略导出为 ONNX，并在 MuJoCo 中进行跨仿真器验证。**学生策略已在仿真中完成 85 cm 和 1 m 高台攀爬，并在上台后恢复四轮滚行。** 低摩擦条件下仍会出现打滑和支撑不稳。
+项目以 16 自由度的 WF 四轮足机器人为对象，在 Isaac Lab 中并行训练，将学生策略导出为 ONNX，并在 MuJoCo 中进行跨仿真器验证。**学生策略已在仿真中完成 85 cm 和 1 m 高台攀爬，并在上台后恢复四轮滚行。** 低摩擦条件下仍会出现打滑和支撑不稳。
 
 ## 算法原理
 
@@ -66,7 +66,7 @@ $$
 
 ### 3. 带代价约束的策略优化（P3O）
 
-仅奖励向前推进时，策略可能借助机身碰撞翻上台面，或长期要求电机输出过大的力矩。W2-CATS 分别估计任务回报、碰撞代价和电机代价，为两类代价设置独立预算。
+仅奖励向前推进时，策略可能借助机身碰撞翻上台面，或长期要求电机输出过大的力矩。WF-CATS 分别估计任务回报、碰撞代价和电机代价，为两类代价设置独立预算。
 
 设 $r_t$ 为新旧策略的动作概率比，$A_t^R$ 为奖励优势，$\bar r_t$ 为裁剪到 $[1-\epsilon,1+\epsilon]$ 内的概率比。PPO 的奖励目标为
 
@@ -109,7 +109,7 @@ $G$ 表示师生分组，$J_{g,j}$ 是该组第 $j$ 类代价的回合均值，$
 
 ## 运行步骤
 
-以下命令在完整 W2 工程根目录执行，需要训练脚本、任务源码及 `resources/w2/urdf/w2.urdf` 和配套网格。
+以下命令在完整 WF 工程根目录执行，需要训练脚本、任务源码及 `resources/WF/urdf/WF.urdf` 和配套网格。
 
 ### 1. 配置环境
 
@@ -128,17 +128,17 @@ python -m pip install mujoco onnxruntime numpy torch
 
 ```bash
 conda activate env_isaaclab
-bash scripts/rsl_rl/train_w2_ground_climb.sh \
+bash scripts/rsl_rl/train_WF_ground_climb.sh \
     --climb_cts \
     --climb_standard_randomization \
     --num_envs 3960
 ```
 
-启动脚本已包含地面起步课程、平地混训和接触约束。可根据显存调整 `--num_envs`。检查点和日志写入 `logs/rsl_rl/w2_cats/`，在另一个终端中运行以下命令查看训练曲线。
+启动脚本已包含地面起步课程、平地混训和接触约束。可根据显存调整 `--num_envs`。检查点和日志写入 `logs/rsl_rl/WF_cats/`，在另一个终端中运行以下命令查看训练曲线。
 
 ```bash
 conda activate env_isaaclab
-tensorboard --logdir logs/rsl_rl/w2_cats
+tensorboard --logdir logs/rsl_rl/WF_cats
 ```
 
 ### 3. 导出学生策略
@@ -147,15 +147,15 @@ tensorboard --logdir logs/rsl_rl/w2_cats
 
 ```bash
 conda activate env_isaaclab
-CHECKPOINT="logs/rsl_rl/w2_cats/<运行目录>/model_<轮次>.pt"
-python scripts/rsl_rl/export_w2_climb.py "$CHECKPOINT" student.onnx
+CHECKPOINT="logs/rsl_rl/WF_cats/<运行目录>/model_<轮次>.pt"
+python scripts/rsl_rl/export_WF_climb.py "$CHECKPOINT" student.onnx
 ```
 
 ### 4. 在 MuJoCo 中回放
 
 ```bash
 conda activate unitree_mujoco
-python deploy/deploy_mujoco/evaluate_w2_climb.py student.onnx \
+python deploy/deploy_mujoco/evaluate_WF_climb.py student.onnx \
     --height 1.00 --speed 0.95 --seconds 8 --auto --viewer
 ```
 
