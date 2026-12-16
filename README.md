@@ -8,6 +8,20 @@
 
 [项目简介](#项目简介) · [算法原理](#算法原理) · [训练课程](#训练课程) · [环境依赖](#环境依赖) · [运行步骤](#运行步骤) · [致谢](#致谢)
 
+---
+测试视频：
+
+<img width="900" height="500" alt="W2_CATS_cover" src="https://github.com/user-attachments/assets/8f4a98a5-ffd7-497d-acbb-ffec2b0934d2" />
+
+
+https://www.bilibili.com/video/BV1vsUuzoEre/?spm_id_from=333.1387.homepage.video_card.click
+
+
+
+
+
+
+
 ## 项目简介
 
 轮足机器人在平地上靠车轮高效行驶，遇到高台时则需要借助腿部抬升机身。没有相机和激光雷达，机器人如何判断什么时候该抬腿？
